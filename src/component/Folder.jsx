@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 
 const Folder = (props) => {
-  const { explorer } = props;
+  const { explorer,handleInsertNode } = props;
   const [expand, setExpand] = useState(false);
   const [showInput, setShowInput] = useState({
     visible: false,
@@ -22,7 +22,8 @@ const Folder = (props) => {
 
   const onAddFolder =(e)=>{
     if(e.keyCode===13 && e.target.value){
-
+      //current folder id
+      handleInsertNode(explorer.id, e.target.value,showInput.isFolder)
       setShowInput({...showInput,visible:false})
     }
 
@@ -57,7 +58,7 @@ const Folder = (props) => {
 
           {
             explorer.items.map((exp, index) => {
-              return (<Folder key={index} explorer={exp} />)
+              return (<Folder handleInsertNode={handleInsertNode} key={index} explorer={exp} />)
             })
           }
         </div>
@@ -70,9 +71,6 @@ const Folder = (props) => {
       </div>
     )
   }
-
-
-
 }
 
-export default Folder
+export default Folder;
