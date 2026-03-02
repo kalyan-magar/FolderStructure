@@ -1,0 +1,134 @@
+.folder-container {
+  position: relative;
+  margin: 4px 0;
+}
+
+.folder-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: var(--folder-bg);
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.folder-item:hover {
+  background: var(--folder-bg-hover);
+  border-color: #bfdbfe;
+}
+
+.folder-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.folder-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.folder-buttons button {
+  border: 1px solid #d0dbe8;
+  background: #fff;
+  color: #334155;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.folder-buttons button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #eff6ff;
+}
+
+.folder-children {
+  margin-top: 6px;
+  margin-left: 18px;
+  padding-left: 14px;
+  border-left: 1px dashed var(--line-strong);
+}
+
+.folder-children > .folder-container,
+.folder-children > .file-item,
+.folder-children > .input-row {
+  position: relative;
+}
+
+.folder-children > .folder-container::before,
+.folder-children > .file-item::before,
+.folder-children > .input-row::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 16px;
+  width: 12px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.file-item {
+  margin: 4px 0;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #334155;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.file-item:hover {
+  background: var(--file-bg-hover);
+  border-color: #e2e8f0;
+}
+
+.input-row {
+  margin: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid #c7d2fe;
+  background: #eef2ff;
+  border-radius: 7px;
+}
+
+.input-row input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13px;
+  padding: 6px 8px;
+  color: var(--text-main);
+  outline: none;
+}
+
+.input-row input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+}
+
+@media (max-width: 640px) {
+  .folder-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .folder-buttons {
+    width: 100%;
+  }
+
+  .folder-buttons button {
+    flex: 1;
+  }
+}
